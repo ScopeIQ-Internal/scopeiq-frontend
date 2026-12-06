@@ -18,9 +18,9 @@ src/modules/<feature>/
   types/index.ts       # interfaces & type aliases
   assets/              # module-only images
 ```
-- Nested sub-features (e.g. `auth/signin`, `auth/verify-email`) get their own folder with the same layout.
+- Nested sub-features get their own folder with the same layout.
 - Components: PascalCase file + PascalCase function. Hooks: `use-kebab-case.ts` in `src/hooks` (shared) or `use<Name>.ts` inside the module. Slices: `<name>Slice.ts`.
-- Module entries and page components use **named exports** (`export function SignInModule`) in new code; `page.tsx`/`layout.tsx` use the default export Next requires.
+- Module entries and page components use **named exports** (`export function HomeModule`) in new code; `page.tsx`/`layout.tsx` use the default export Next requires.
 - Add `'use client'` only on files that need state, effects, event handlers, or browser APIs, and keep it as low in the tree as possible.
 
 ## 2. Coding patterns
@@ -37,7 +37,7 @@ src/modules/<feature>/
 Separate groups with a blank line:
 1. React / Next (`react`, `next/link`, `next/image`)
 2. Third-party packages (`framer-motion`, `lucide-react`, `zod`)
-3. `@/` absolute imports (`@/components/ui/...`, `@/store/hooks`, `@/lib/utils`)
+3. `@/` absolute imports (`@/components/ui/...`, `@/lib/utils`)
 4. Relative module imports (`./components/X`, `../types`, assets)
 Use `import type` for type-only imports.
 

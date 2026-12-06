@@ -8,6 +8,7 @@ import { Sun, Moon, Menu, X, Terminal, Cpu } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
+import { APP_SIGNIN_URL } from '@/lib/constants';
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
@@ -73,17 +74,15 @@ export default function Navbar() {
             </button>
 
             <Button variant="ghost" size="lg">
-              <Link href="/signin">
-                Sign In
-              </Link>
+              <a href={APP_SIGNIN_URL}>Sign In</a>
             </Button>
 
-            <Link
-              href="/signin"
+            <a
+              href={APP_SIGNIN_URL}
               className="relative inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 neon-glow transition-all duration-200"
             >
               Get Started
-            </Link>
+            </a>
           </div>
 
           {/* Mobile Menu Toggle & Theme */}
@@ -135,20 +134,17 @@ export default function Navbar() {
               })}
               <div className="pt-4 border-t border-border/40 mt-4 px-3 space-y-2">
                 <Button variant="ghost" size="lg" className="w-full">
-                  <Link
-                    href="/sign-in"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
+                  <a href={APP_SIGNIN_URL} onClick={() => setMobileMenuOpen(false)}>
                     Sign In
-                  </Link>
+                  </a>
                 </Button>
-                <Link
-                  href="/how-it-works"
+                <a
+                  href={APP_SIGNIN_URL}
                   onClick={() => setMobileMenuOpen(false)}
                   className="flex w-full items-center justify-center rounded-lg bg-primary py-2.5 text-center text-sm font-semibold text-primary-foreground neon-glow"
                 >
                   Get Started
-                </Link>
+                </a>
               </div>
             </div>
           </motion.div>

@@ -7,6 +7,6 @@ model: sonnet
 
 Read `.claude/rules/*.md`, then inspect the changed files.
 
-Check for: logic inside `page.tsx`; unnecessary `'use client'`; API calls inside components; `any`; hardcoded colors or inline styles that break dark mode; reimplemented shadcn primitives; missing alt/labels; raw react-redux hooks; forms without zod; missing constants/types separation; unused imports.
+Check for: logic inside `page.tsx`; unnecessary `'use client'`; API calls inside components; `any`; hardcoded colors or inline styles that break dark mode; reimplemented shadcn primitives; missing alt/labels; auth/session code that belongs in ../app; forms without zod; missing constants/types separation; unused imports.
 
 Report `file:line – problem – fix`, most severe first. Do not edit files.

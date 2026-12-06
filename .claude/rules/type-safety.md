@@ -20,8 +20,7 @@ paths:
 - Handle `null`/`undefined` explicitly (optional chaining, early return) before accessing properties.
 
 ## 2. API & data types
-- Mirror every backend request/response shape in the module's `types/index.ts` (e.g. `AuthUser`, `LoginResponse` matching `../backend` DTOs and `memory_banks/auth.md`). Roles: `'client' | 'project_manager' | 'admin'`.
-- Type axios calls: `axios.post<LoginResponse>(...)`. Services return typed domain data, not raw `AxiosResponse`.
+- Mirror every backend request/response shape in the module's `types/index.ts` (e.g. `ContactFormInput` and the API's response).
+- Type axios calls: `axios.post<ApiMessage>(...)`. Services return typed domain data, not raw `AxiosResponse`.
 - Forms: define a zod schema, derive the type with `z.infer<typeof schema>`, and use `useForm<FormValues>({ resolver: zodResolver(schema) })`. Do not hand-write a duplicate form interface.
-- Redux: type state with an interface, actions with `PayloadAction<T>`, and always use `useAppDispatch` / `useAppSelector` from `@/store/hooks`.
 - Static tables in `constants/` are typed against an interface from `types/` (`export const HERO_STATS: StatItem[] = [...]`).

@@ -1,6 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { useState } from "react";
+import { FormField } from "@/components/shared/FormField";
 import { MaterialIcon } from "@/components/shared/MaterialIcon";
 import { FAQS } from "./constants";
 
@@ -19,17 +20,12 @@ export function ContactPage() {
                 </p>
                 <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
                     <div className="flex lg:flex-rowflex-col gap-4">
-                        <Field label="Full Name" placeholder="John Doe" />
-                        <Field label="Business Email" placeholder="john@enterprise.ai" type="email" />
+                        <FormField label="Full Name" placeholder="John Doe" />
+                        <FormField label="Business Email" placeholder="john@enterprise.ai" type="email" />
                     </div>
-                    <Field label="Organization" placeholder="Acme Corp" />
+                    <FormField label="Organization" placeholder="Acme Corp" />
 
-                    <div className="flex flex-col gap-2">
-                        <label className="font-mono text-[13px] text-[var(--on-surface-variant)] ml-1">Project Scope</label>
-                        <textarea rows={5}
-                            className="w-full bg-[var(--surface-container-lowest)] border border-[var(--line)] rounded-xl px-4 py-3 focus:outline-none focus:border-[var(--primary)] focus:ring-1 focus:ring-[var(--primary)] transition-all"
-                            placeholder="Tell us about your governance challenges..." />
-                    </div>
+                    <FormField multiline label="Project Scope" rows={5} placeholder="Tell us about your governance challenges..." />
                     <button type="submit" className="hover:cursor-pointer bg-[var(--primary)] text-[var(--on-primary)] px-12 py-4 rounded-xl text-headline-md font-semibold hover:brightness-110 transition-all active:scale-95 iq-glow">
                         Send Message
                     </button>
@@ -81,12 +77,3 @@ export function ContactPage() {
     );
 }
 
-function Field({ label, placeholder, type = "text" }: { label: string; placeholder: string; type?: string }) {
-    return (
-        <div className="space-y-2">
-            <label className="font-mono text-[13px] text-[var(--on-surface-variant)] ml-1">{label}</label>
-            <input type={type} placeholder={placeholder}
-                className="w-full bg-[var(--surface-container-lowest)] border border-[var(--line)] rounded-xl px-4 py-3 focus:outline-none focus:border-[var(--primary)] focus:ring-1 focus:ring-[var(--primary)] transition-all" />
-        </div>
-    );
-}

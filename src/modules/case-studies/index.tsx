@@ -1,6 +1,8 @@
 "use client"
 import { motion } from "framer-motion";
+import { IconBadge } from "@/components/shared/IconBadge";
 import { MaterialIcon } from "@/components/shared/MaterialIcon";
+import { StatPill } from "@/components/shared/StatPill";
 import { CONTRAST } from "./constants/index";
 import  Card  from "./components/CaseCard";
 
@@ -54,10 +56,10 @@ export function CaseStudiesModule() {
           </Card>
 
           <Card className="md:col-span-4" delay={0.1}>
-            <div className="w-12 h-12 rounded-xl bg-[var(--primary)]/10 flex items-center justify-center mb-6"><MaterialIcon name="architecture" className="text-[var(--primary)]" /></div>
+            <IconBadge name="architecture" />
             <h3 className="font-mono text-[13px] text-[var(--on-surface-variant)] mb-2">Infrastructure</h3>
             <h2 className="text-headline-md font-semibold mb-4">Vertex Urban Design</h2>
-            <div className="inline-block px-3 py-1 rounded-lg bg-[var(--primary)]/10 font-mono text-[13px] text-[var(--primary)] mb-6">92% Precision</div>
+            <StatPill>92% Precision</StatPill>
             <div className="h-24 w-full bg-[var(--surface-container-low)] rounded-xl overflow-hidden flex items-end px-2 gap-1">
               {[40, 55, 45, 70, 85, 95].map((h, i) => (
                 <motion.div key={i} initial={{ height: 0 }} whileInView={{ height: `${h}%` }} viewport={{ once: true }} transition={{ duration: 0.8, delay: i * 0.05 }}
@@ -67,10 +69,10 @@ export function CaseStudiesModule() {
           </Card>
 
           <Card className="md:col-span-4" delay={0.2}>
-            <div className="w-12 h-12 rounded-xl bg-[var(--primary)]/10 flex items-center justify-center mb-6"><MaterialIcon name="biotech" className="text-[var(--primary)]" /></div>
+            <IconBadge name="biotech" />
             <h3 className="font-mono text-[13px] text-[var(--on-surface-variant)] mb-2">Bio-Tech Logistics</h3>
             <h2 className="text-headline-md font-semibold mb-4">Aether Genomix</h2>
-            <div className="inline-block px-3 py-1 rounded-lg bg-[var(--primary)]/10 font-mono text-[13px] text-[var(--primary)] mb-6">78% Drift Reduction</div>
+            <StatPill>78% Drift Reduction</StatPill>
             <div className="space-y-3">
               <div className="flex justify-between font-mono text-[13px] text-[var(--on-surface-variant)]">
                 <span>Efficiency</span>

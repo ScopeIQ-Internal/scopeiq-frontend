@@ -28,7 +28,7 @@ src/modules/<feature>/
 - Tailwind utilities for styling; merge conditionals with `cn()` from `@/lib/utils`. No inline `style` unless a value is truly dynamic.
 - Use the design tokens defined in `src/app/globals.css` (`bg-background`, `text-foreground`, `var(--primary)`, `var(--line)`, `var(--on-surface-variant)` ...) so light/dark both work. Never hardcode hex colors.
 - Fonts come from the layout variables (Poppins sans, JetBrains Mono for mono/labels); do not import other fonts.
-- Repeated class strings or markup used 3+ times become a constant or an extracted component.
+- Repeated class strings or markup used 2+ times become a shared component (see `component-reuse.md`); check `src/components/shared` before writing new UI.
 - The React Compiler is on: do not add `useMemo`/`useCallback`/`React.memo` for performance.
 - Animations via `framer-motion`; keep them subtle and short.
 - DRY & SRP: one component = one responsibility; split any component past ~150 lines.

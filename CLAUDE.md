@@ -19,6 +19,7 @@ Next.js 16 (App Router) + React 19 + TypeScript + Tailwind CSS 4 + shadcn/ui (ba
 
 ## Code rules (`.claude/rules/`, auto-loaded when editing `src/**/*.{ts,tsx}`)
 These define how code is written here, mirroring the backend's rule set:
+- `component-reuse.md` – search `components/shared`/`ui` first, never duplicate a component, rule of two, inventory of reusable components
 - `code-patterns.md` – module layout, naming, `'use client'` policy, styling tokens, import order
 - `type-safety.md` – no `any`, explicit return types, props interfaces, zod-inferred form types, API types
 - `separation-of-concerns.md` – page → module → components/services/helpers boundaries

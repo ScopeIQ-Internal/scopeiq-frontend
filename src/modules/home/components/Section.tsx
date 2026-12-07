@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { MaterialIcon } from "@/components/shared/MaterialIcon";
 import { LANDING_BRANDS, LANDING_FEATURES, GOVERNANCE_STEPS, LANDING_TESTIMONIALS, LANDING_FAQS } from "../constants/content";
+import { IconBadge } from "@/components/shared/IconBadge";
 
 export function SocialProof() {
   return (
@@ -86,13 +87,6 @@ export function FeatureBento() {
   );
 }
 
-function IconBadge({ name }: { name: string }) {
-  return (
-    <div className="w-12 h-12 rounded-xl bg-[var(--primary)]/10 flex items-center justify-center mb-6 text-[var(--primary)] group-hover:iq-glow transition-all">
-      <MaterialIcon name={name} />
-    </div> 
-  );
-}
 
 function RingPercent({ value }: { value: number }) {
   const offset = 283 - (283 * value) / 100;

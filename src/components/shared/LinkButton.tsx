@@ -22,13 +22,18 @@ const VARIANTS: Record<LinkButtonVariant, string> = {
   line: 'border-on-lime/25 text-on-lime hover:bg-on-lime/5',
 };
 
-/** Call-to-action link styled as a button (44px tall, mono label). */
-export function LinkButton({ href, children, variant = 'lime', external, className, onClick }: LinkButtonProps) {
-  const cls = cn(
+/** Classes for the CTA look, for elements that are not links (e.g. a button that opens a dialog). */
+export function linkButtonClass(variant: LinkButtonVariant = 'lime', className?: string): string {
+  return cn(
     'group inline-flex h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[10px] border border-transparent px-5 font-mono text-sm font-semibold transition-all duration-300 active:scale-[.97] [&_svg]:size-4',
     VARIANTS[variant],
     className,
   );
+}
+
+/** Call-to-action link styled as a button (44px tall, mono label). */
+export function LinkButton({ href, children, variant = 'lime', external, className, onClick }: LinkButtonProps) {
+  const cls = linkButtonClass(variant, className);
   if (external) {
     return <a href={href} className={cls} onClick={onClick}>{children}</a>;
   }

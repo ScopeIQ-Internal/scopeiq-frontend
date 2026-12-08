@@ -28,7 +28,7 @@ Before writing any component, markup block, or styled class string: **search fir
 | Highlighted metric label ("92% Precision") | `shared/StatPill` |
 | Labelled input / textarea for public forms | `shared/FormField` |
 | Icons | `shared/MaterialIcon` or `lucide-react` |
-| Call-to-action link styled as a button (lime / ghost / dark / line) | `shared/LinkButton` |
+| Call-to-action link styled as a button (lime / ghost / dark / line) | `shared/LinkButton` (`linkButtonClass()` for the same look on a non-link, e.g. a dialog trigger) |
 | Section eyebrow + headline + lead | `shared/SectionHeading` |
 | Fade/slide in when scrolled into view | `shared/Reveal` |
 | Card with pointer-following glow + its hover-lit icon square | `shared/SpotlightCard`, `shared/SpotlightIcon` |

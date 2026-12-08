@@ -18,6 +18,12 @@ export const homeHelper = {
   /** Hero scroll story step (0 idle, 1..5 playing) from pinned-section progress. */
   heroStep: (p: number): number => (p < 0.38 ? 0 : Math.min(5, 1 + Math.floor(clamp((p - 0.42) / 0.5) * 5))),
 
+  /** Seconds as m:ss for the video player, e.g. "1:05". */
+  formatTime: (seconds: number): string => {
+    const safe = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0;
+    return `${Math.floor(safe / 60)}:${String(safe % 60).padStart(2, '0')}`;
+  },
+
   riskLevel: (delay: number): RiskLevel => (delay >= 60 ? 'High' : delay >= 35 ? 'Medium' : 'Low'),
 
   /** Illustrative what-if model for the marketing simulator (not the production model). */

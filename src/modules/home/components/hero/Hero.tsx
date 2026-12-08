@@ -34,7 +34,7 @@ export function Hero() {
         <HeroBackdrop />
         <motion.div
           style={{ opacity: firstOpacity, y: firstY, scale: firstScale }}
-          className={cn('relative z-10 mx-auto grid h-full max-w-7xl content-center items-center gap-10 px-4 pb-10 pt-6 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-8 lg:px-8', value > 0.2 && 'pointer-events-none')}
+          className={cn('relative z-10 mx-auto grid h-full max-w-7xl content-start items-center gap-10 px-4 pb-10 pt-[clamp(20px,5svh,48px)] sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:content-center lg:gap-8 lg:px-8 lg:pt-6', value > 0.2 && 'pointer-events-none')}
         >
           <HeroCopy />
           <LiveStack />

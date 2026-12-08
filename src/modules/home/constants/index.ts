@@ -23,7 +23,6 @@ export const HERO = {
   title: ['Every', 'scope', 'change,', '*priced', 'before', 'anyone', 'says', 'yes.'],
   lead: 'ScopeIQ is the shared workspace for project managers and their clients. Agree the scope, log every change with its cost and timeline, and see delivery risk before it becomes a missed date.',
   primary: 'Get started',
-  secondary: 'Explore the platform',
   hint: 'Scroll to play the project',
   captions: [
     'Sample project · scroll to play',
@@ -129,6 +128,37 @@ export const ACTIVITY_FEED = [
   { who: 'Client requested', what: 'Dark mode for settings' },
   { who: 'Client accepted', what: 'Proposal v2' },
 ] as const;
+
+export const EXPLAINER_VIDEO = {
+  src: '/videos/scopeiq-product-explainer.mp4',
+  poster: '/videos/scopeiq-product-explainer-poster.jpg',
+  captions: '/videos/scopeiq-product-explainer.en.vtt',
+  title: 'ScopeIQ product explainer',
+  button: 'What is ScopeIQ?',
+  duration: '1:26',
+} as const;
+
+export const PLAYER_LABELS = {
+  close: 'Close video',
+  play: 'Play',
+  pause: 'Pause',
+  mute: 'Mute',
+  unmute: 'Unmute',
+  captionsOn: 'Turn captions on',
+  captionsOff: 'Turn captions off',
+  fullscreen: 'Full screen',
+  exitFullscreen: 'Exit full screen',
+  seek: 'Seek',
+  volume: 'Volume',
+  endTitle: 'Every scope change, priced before anyone says yes.',
+  endCta: 'Get started',
+  replay: 'Watch again',
+} as const;
+
+/** Seconds skipped by the arrow keys in the explainer player. */
+export const PLAYER_SEEK_STEP = 5;
+/** Hide the player controls after this long without pointer movement. */
+export const PLAYER_IDLE_MS = 2500;
 
 export const CTA = {
   title: 'Start your next project with the scope in writing.',

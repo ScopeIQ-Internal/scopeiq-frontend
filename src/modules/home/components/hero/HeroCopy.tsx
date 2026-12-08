@@ -1,12 +1,13 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowRight, LayoutDashboard } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 import { LinkButton } from '@/components/shared/LinkButton';
 import { APP_SIGNIN_URL } from '@/lib/constants';
 
 import { HERO } from '../../constants';
+import { ExplainerPlayer } from '../explainer/ExplainerPlayer';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -60,7 +61,7 @@ export function HeroCopy() {
         <LinkButton href={APP_SIGNIN_URL} external>
           {HERO.primary} <ArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
         </LinkButton>
-        <LinkButton href="/#product" variant="ghost"><LayoutDashboard />{HERO.secondary}</LinkButton>
+        <ExplainerPlayer />
       </motion.div>
 
       <motion.span

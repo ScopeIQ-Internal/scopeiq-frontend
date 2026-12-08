@@ -1,21 +1,28 @@
-'use client';
+import { AiSection } from './components/ai/AiSection';
+import { Audience } from './components/audience/Audience';
+import { DriftTimeline } from './components/drift/DriftTimeline';
+import { PainPoints } from './components/drift/PainPoints';
+import { FinalCta } from './components/FinalCta';
+import { Hero } from './components/hero/Hero';
+import { HowItWorks } from './components/how/HowItWorks';
+import { ModulesBento } from './components/modules/ModulesBento';
+import { Principles } from './components/principles/Principles';
+import { ScrollProgress } from './components/ScrollProgress';
 
-import React from 'react';
-import Hero from './components/Hero';
-import Features from './components/Features';
-import { Faq, FeatureBento, GovernanceLoop, RiskEngine, SocialProof, Testimonials } from './components/Section';
-
-export default function HomeModule() {
+/** Marketing home: a scroll-driven story from scope creep to a priced, approved change. */
+export function HomeModule() {
   return (
-    <div className="flex flex-col flex-1">
-      {/* Visual cyber layout */}
+    <div className="flex flex-1 flex-col">
+      <ScrollProgress />
       <Hero />
-      <SocialProof />
-      <FeatureBento />
-      <GovernanceLoop />
-      <RiskEngine />
-      <Testimonials />
-      <Faq />
+      <DriftTimeline />
+      <PainPoints />
+      <Principles />
+      <HowItWorks />
+      <ModulesBento />
+      <Audience />
+      <AiSection />
+      <FinalCta />
     </div>
   );
 }

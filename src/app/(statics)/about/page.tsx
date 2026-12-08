@@ -1,7 +1,10 @@
+import type { Metadata } from 'next';
+
 import { AboutModule } from '@/modules/about';
-export const metadata = {
-  title: 'About Us | ScopeIQ',
-  description: 'Learn about the design principles, corporate history, and system values behind the ScopeIQ Operational Scoper.',
+
+export const metadata: Metadata = {
+  title: 'About | ScopeIQ',
+  description: 'ScopeIQ is built by a small team led by founder and software engineer Hamiz Muzaffer. Meet the team and see what is live today.',
 };
 
 export default function About() {

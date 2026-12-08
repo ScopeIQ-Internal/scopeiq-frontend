@@ -7,6 +7,11 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-lime: var(--brand-lime);
+  --color-on-lime: var(--on-brand-lime);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-surface-2: var(--surface-2);
   --font-sans: var(--font-poppins);
   --font-mono: var(--font-jetbrains-mono);
   --font-heading: var(--font-jetbrains-mono);
@@ -71,6 +76,13 @@
 
   --grid-color: rgba(74, 93, 17, 0.07);
 
+  /* Marketing brand accents (same lime in both themes) */
+  --brand-lime: #dfff00;
+  --on-brand-lime: #0a0a0a;
+  --success: #3f7d1a;
+  --warning: #b45309;
+  --surface-2: #f3f4f1;
+
   /* ScopeIQ */
   --surface: #ffffff;
   --on-surface: #0c0f0f;
@@ -109,6 +121,10 @@
   --ring: #dfff00;
 
   --grid-color: rgba(223, 255, 0, 0.05);
+
+  --success: #a3e635;
+  --warning: #fbbf24;
+  --surface-2: #222222;
 
 
    /* ScopeIQ */
@@ -277,3 +293,57 @@
 .iq-line-draw { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: iq-dash 5s linear infinite; }
 .iq-glow-pulse-anim { animation: iq-glow-pulse 4s cubic-bezier(0.4,0,0.6,1) infinite; }
 .iq-checkmark-draw { stroke-dasharray: 100; stroke-dashoffset: 100; animation: iq-draw 0.8s ease-out forwards 0.2s; }
+/* ---------- Marketing home: scroll story + live animations ---------- */
+@property --iq-beam-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes iq-beam { to { --iq-beam-angle: 360deg; } }
+@keyframes iq-aurora-a { to { transform: translate(80px, 60px) scale(1.15); } }
+@keyframes iq-aurora-b { to { transform: translate(160px, -80px) scale(0.9); } }
+@keyframes iq-floor { to { background-position: 0 64px; } }
+@keyframes iq-shimmer { to { background-position: -200% 0; } }
+@keyframes iq-sweep { to { background-size: 100% 38%; } }
+@keyframes iq-wheel { 60% { transform: translateY(8px); opacity: 0; } }
+@keyframes iq-ping { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--brand-lime) 60%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+@keyframes iq-write { 0% { transform: scaleX(0); } 30%, 85% { transform: scaleX(1); } 100% { transform: scaleX(1); opacity: 0; } }
+@keyframes iq-popin { 0%, 55% { opacity: 0; transform: scale(.6); } 65%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes iq-ticket { 0%, 25% { transform: translateX(0); } 50%, 80% { transform: translateX(calc(100% + 22px)); border-color: var(--success); } 95%, 100% { transform: translateX(calc(100% + 22px)); opacity: 0; } }
+@keyframes iq-chat { 0% { opacity: 0; transform: translateY(8px); } 8%, 80% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; } }
+@keyframes iq-feed { to { transform: translateY(-50%); } }
+@keyframes iq-dash-flow { to { stroke-dashoffset: -24; } }
+@keyframes iq-bob { 50% { transform: translateY(-8px); } }
+
+@layer utilities {
+  .iq-beam::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: .8;
+    background: conic-gradient(from var(--iq-beam-angle), transparent 0 72%, var(--brand-lime) 82%, transparent 92%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+    animation: iq-beam 5s linear infinite;
+  }
+  .iq-aurora-a { background: radial-gradient(closest-side, color-mix(in oklab, var(--brand-lime) 24%, transparent), transparent); animation: iq-aurora-a 14s ease-in-out infinite alternate; }
+  .iq-aurora-b { background: radial-gradient(closest-side, color-mix(in oklab, #8b9f0b 22%, transparent), transparent); animation: iq-aurora-b 18s ease-in-out infinite alternate; }
+  .iq-floor {
+    background-image: linear-gradient(var(--grid-color) 1px, transparent 1px), linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+    background-size: 64px 64px; transform: perspective(600px) rotateX(62deg); transform-origin: bottom;
+    mask-image: linear-gradient(transparent, #000 60%); -webkit-mask-image: linear-gradient(transparent, #000 60%);
+    animation: iq-floor 4s linear infinite;
+  }
+  .iq-shimmer { background: linear-gradient(90deg, var(--surface-2), color-mix(in oklab, var(--brand-lime) 26%, var(--surface-2)), var(--surface-2)); background-size: 200% 100%; animation: iq-shimmer 1s linear infinite; }
+  .iq-mark { background: linear-gradient(var(--brand-lime), var(--brand-lime)) no-repeat 0 88% / 0% 38%; color: inherit; padding: 0 .08em; animation: iq-sweep 1s 1s cubic-bezier(.22,1,.36,1) forwards; }
+  .dark .iq-mark { background-image: linear-gradient(color-mix(in oklab, var(--brand-lime) 55%, transparent), color-mix(in oklab, var(--brand-lime) 55%, transparent)); }
+  .iq-wheel::after { content: ""; position: absolute; left: 50%; top: 5px; width: 3px; height: 6px; margin-left: -1.5px; border-radius: 2px; background: var(--primary); animation: iq-wheel 1.6s ease-in-out infinite; }
+  .iq-ping { animation: iq-ping 1.8s ease-out infinite; }
+  .iq-write { transform-origin: left; animation: iq-write 4s cubic-bezier(.22,1,.36,1) infinite; }
+  .iq-popin { animation: iq-popin 4s cubic-bezier(.22,1,.36,1) infinite; }
+  .iq-ticket { animation: iq-ticket 4.5s cubic-bezier(.22,1,.36,1) infinite; }
+  .iq-chat { opacity: 0; animation: iq-chat 6s cubic-bezier(.22,1,.36,1) infinite; }
+  .iq-feed { animation: iq-feed 12s linear infinite; }
+  .iq-dash-flow { stroke-dasharray: 4 8; animation: iq-dash-flow 1.2s linear infinite; }
+  .iq-bob { animation: iq-bob 6s ease-in-out infinite; }
+  .iq-fade-y { mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent); -webkit-mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent); }
+  .iq-dots { background-image: radial-gradient(rgba(223, 255, 0, .07) 1.5px, transparent 1.5px); background-size: 26px 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iq-beam::after, .iq-aurora-a, .iq-aurora-b, .iq-floor, .iq-shimmer, .iq-wheel::after, .iq-ping, .iq-write, .iq-popin, .iq-ticket, .iq-feed, .iq-dash-flow, .iq-bob { animation: none !important; }
+  .iq-chat { animation: none; opacity: 1; }
+  .iq-mark { animation: none; background-size: 100% 38%; }
+}

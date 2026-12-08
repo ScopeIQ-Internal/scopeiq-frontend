@@ -1,10 +1,20 @@
-export interface Milestone {
-  year: string;
-  title: string;
-  description: string;
+import type { LucideIcon } from 'lucide-react';
+
+export interface TeamMember {
+  name: string;
+  initials: string;
+  role: string;
+  focus: string;
 }
 
-export interface ValueBlock {
+export interface Belief {
+  icon: LucideIcon;
   title: string;
-  description: string;
+  body: string;
+}
+
+export interface RoadmapItem {
+  stage: 'Live' | 'Next' | 'Later';
+  title: string;
+  body: string;
 }

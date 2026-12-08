@@ -19,8 +19,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ScopeIQ | AI Based Project Visualization and Scoping Tool",
-  description: "Operational intelligence, smart scoping, and real-time visualization built in the high-fidelity Obsidian Cyber design system.",
+  title: "ScopeIQ | Scope, changes and delivery risk in one shared workspace",
+  description: "ScopeIQ is the shared workspace for project managers and clients: agree the scope, price every change before it is approved, and see delivery risk early with AI insights.",
   icons: {
     icon: "/logo.png",
   }, 
@@ -45,7 +45,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground cyber-dot-grid">
         <ThemeProvider>
-          <main className="flex flex-col flex-1 relative z-10">
+          <main className="relative z-10 flex flex-1 flex-col overflow-x-clip">
             {children}
           </main>
           <Toaster position="bottom-right" theme="dark" />

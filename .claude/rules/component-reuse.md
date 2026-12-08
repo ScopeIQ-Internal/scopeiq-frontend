@@ -28,6 +28,11 @@ Before writing any component, markup block, or styled class string: **search fir
 | Highlighted metric label ("92% Precision") | `shared/StatPill` |
 | Labelled input / textarea for public forms | `shared/FormField` |
 | Icons | `shared/MaterialIcon` or `lucide-react` |
+| Call-to-action link styled as a button (lime / ghost / dark / line) | `shared/LinkButton` |
+| Section eyebrow + headline + lead | `shared/SectionHeading` |
+| Fade/slide in when scrolled into view | `shared/Reveal` |
+| Card with pointer-following glow + its hover-lit icon square | `shared/SpotlightCard`, `shared/SpotlightIcon` |
+| Scroll progress through a pinned (sticky) section | `hooks/use-pinned-progress` |
 | Navigation / footer / shells | `shared/Navbar`, `shared/Footer`, `shared/layout/SiteShell` |
 | Case-study / how-it-works cards | `modules/case-studies/components/CaseCard`, `modules/how-it-works/components/ViewCard` (move to `shared` if another module needs a card) |
 

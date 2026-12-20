@@ -1,7 +1,7 @@
 import type { PolicySection } from '../types';
 
-/** Where privacy requests go. Must be a monitored mailbox before this page is published. */
-export const PRIVACY_CONTACT_EMAIL = 'REPLACE_WITH_SUPPORT_EMAIL';
+/** Where privacy requests go; keep this mailbox monitored. */
+export const PRIVACY_CONTACT_EMAIL = 'support@scopeiq.live';
 
 export const PRIVACY_META = {
   eyebrow: 'Legal',

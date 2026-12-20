@@ -20,8 +20,9 @@ export default function Footer() {
           <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className="transition-colors hover:text-foreground">LinkedIn</a>
         </nav>
       </div>
-      <div className="mx-auto max-w-7xl border-t border-border px-4 py-5 text-xs text-muted-foreground sm:px-6 lg:px-8">
-        © {new Date().getFullYear()} ScopeIQ. All rights reserved.
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 border-t border-border px-4 py-5 text-xs text-muted-foreground sm:px-6 lg:px-8">
+        <span>© {new Date().getFullYear()} ScopeIQ. All rights reserved.</span>
+        <Link href="/privacy" className="transition-colors hover:text-foreground">Privacy Policy</Link>
       </div>
     </footer>
   );
